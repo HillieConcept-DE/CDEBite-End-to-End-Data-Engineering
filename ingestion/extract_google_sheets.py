@@ -13,9 +13,18 @@ def convert(name,rows):
         j=names.index(field)
         columns[field]=pa.array([r[j] if len(r)>j else None for r in data],type=pa.string())
     return pa.table(columns)
+def sheets_client():
+    import google.auth
+    import gspread
+    credentials, _ = google.auth.default(
+        scopes=['https://www.googleapis.com/auth/spreadsheets.readonly']
+    )
+    return gspread.authorize(credentials)
+
+
 def export(root):
-    import gspread,pyarrow.parquet as pq
-    client=gspread.service_account(filename=need('GOOGLE_APPLICATION_CREDENTIALS'),scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
+    import pyarrow.parquet as pq
+    client = sheets_client()
     for name in SHEETS:
         k='CDE_'+name.upper()
         tab=client.open_by_key(need(k+'_ID')).worksheet(need(k+'_TAB'))
