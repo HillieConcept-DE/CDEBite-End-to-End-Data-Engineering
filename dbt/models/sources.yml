@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: cdebite_raw
+    database: workspace
+    schema: cdebite_capstone
+    tables:
+      - name: raw_orders
+      - name: raw_refunds

@@ -1,0 +1,91 @@
+version: 2
+models:
+- name: fct_payments
+  description: One row per payment attempt. Retry follows recorded attempt_number.
+  columns:
+  - name: payment_id
+    data_tests:
+    - not_null
+    - unique
+- name: fct_refunds
+  description: One row per ticket. Only approved tickets enter approved_amount.
+  columns:
+  - name: ticket_id
+    data_tests:
+    - not_null
+    - unique
+- name: fct_orders
+  description: One row per placed order, attributed to restaurant city. Money fields
+    assume a single reporting currency.
+  columns:
+  - name: order_id
+    data_tests:
+    - not_null
+    - unique
+- name: dim_customers
+  description: One current row per user_id with lifetime order metrics.
+  columns:
+  - name: user_id
+    data_tests:
+    - not_null
+    - unique
+- name: dim_restaurants
+  description: One current row per restaurant_id with lifetime order metrics.
+  columns:
+  - name: restaurant_id
+    data_tests:
+    - not_null
+    - unique
+- name: dim_couriers
+  description: One current row per courier_id with lifetime order metrics.
+  columns:
+  - name: courier_id
+    data_tests:
+    - not_null
+    - unique
+- name: mart_daily_performance
+  description: Order and payment performance grouped by order_date. Rates are percentages.
+  columns:
+  - name: order_date
+    data_tests:
+    - not_null
+    - unique
+- name: mart_city_performance
+  description: Order and payment performance grouped by city. Rates are percentages.
+  columns:
+  - name: city
+    data_tests:
+    - not_null
+    - unique
+- name: mart_delivery_performance
+  description: Delivered orders by restaurant city. The 45-minute comparison is illustrative,
+    not a contractual SLA.
+  columns:
+  - name: city
+    data_tests:
+    - not_null
+    - unique
+- name: mart_marketing_performance
+  description: One row per observed or advertised nonblank code. Includes unused and
+    unknown codes. No causal attribution.
+  columns:
+  - name: promo_code
+    data_tests:
+    - not_null
+    - unique
+- name: mart_financial_performance
+  description: Order-date cohort totals. Commission disabled until the rate divisor
+    is verified. Excludes bonuses and onboarding fees.
+  columns:
+  - name: order_date
+    data_tests:
+    - not_null
+    - unique
+- name: mart_event_activity
+  description: Event and session counts by event type. Sessions can occur in several
+    rows.
+  columns:
+  - name: event_name
+    data_tests:
+    - not_null
+    - unique

@@ -1,0 +1,6 @@
+services:
+  airflow-worker:
+    image: cdebite-submission-worker:3.4.1
+    volumes:
+      - ../dbt:/opt/cdebite/project:ro
+      - ./profiles.example.yml:/opt/cdebite/profile/profiles.yml:ro

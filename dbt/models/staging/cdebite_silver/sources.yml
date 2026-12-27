@@ -1,0 +1,18 @@
+version: 2
+sources:
+- name: cdebite_bronze
+  database: workspace
+  schema: cdebite_capstone
+  tables:
+  - name: raw_app_events
+  - name: raw_courier_shifts
+  - name: raw_couriers
+  - name: raw_driver_gps_pings
+  - name: raw_marketing_campaigns_promos
+  - name: raw_order_items
+  - name: raw_orders
+  - name: raw_payments
+  - name: raw_refunds
+  - name: raw_restaurant_commission_contracts
+  - name: raw_restaurants
+  - name: raw_users

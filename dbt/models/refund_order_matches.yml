@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: refund_order_matches
+    description: One row per refund ticket, showing whether it matches an order.
+    columns:
+      - name: ticket_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: matched_order_id
+        data_tests:
+          - not_null:
+              config:
+                severity: warn

@@ -1,0 +1,2 @@
+FROM apache/airflow:3.4.1
+RUN pip install --no-cache-dir --constraint /home/airflow/constraints.txt apache-airflow==3.4.1 apache-airflow-providers-databricks

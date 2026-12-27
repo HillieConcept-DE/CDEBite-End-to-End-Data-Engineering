@@ -1,0 +1,7 @@
+ARG WORKER_BASE
+FROM ${WORKER_BASE}
+USER airflow
+RUN python -m venv /home/airflow/cdebite-dbt && \
+    /home/airflow/cdebite-dbt/bin/python -m pip --isolated install --no-cache-dir dbt-core==1.12.8 dbt-databricks==1.13.2 && \
+    /home/airflow/cdebite-dbt/bin/python -m pip check && \
+    /home/airflow/cdebite-dbt/bin/dbt --version
