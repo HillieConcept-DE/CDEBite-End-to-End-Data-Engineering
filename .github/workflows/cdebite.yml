@@ -45,4 +45,4 @@ jobs:
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE"
-          echo "Published `$IMAGE`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Published $IMAGE" >> "$GITHUB_STEP_SUMMARY"
