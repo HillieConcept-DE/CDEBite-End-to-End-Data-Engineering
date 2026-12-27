@@ -67,3 +67,8 @@ For a separate source trial see [ingestion instructions](ingestion/README.md). T
 | scripts | Local environment initialisation and snapshot verification |
 
 Never commit credentials, private profiles, real environment files, raw data, Terraform state or unsanitised logs. Review deployment-specific settings before sharing the repository.
+
+
+## Source refresh and image delivery
+
+See the [snapshot DAG and GitHub Actions guide](docs/delivery.md) for the isolated source-to-Gold workflow, incremental telemetry reads, deployment and recovery. Live execution and registry publication require separate verification.

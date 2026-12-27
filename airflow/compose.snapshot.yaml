@@ -1,0 +1,16 @@
+services:
+  airflow-worker:
+    image: ${CDE_IMAGE:?Set CDE_IMAGE to the published commit image}
+    env_file:
+      - ${CDE_SOURCE_ENV:?Set CDE_SOURCE_ENV to a private env file outside Git}
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/sheets
+    secrets:
+      - sheets
+    volumes:
+      - cde-cache:/opt/airflow/cdebite-cache
+secrets:
+  sheets:
+    file: ${CDE_SHEETS_KEY:?Set CDE_SHEETS_KEY to a service account JSON path outside Git}
+volumes:
+  cde-cache:
